@@ -1,5 +1,6 @@
 package com.codegym.ecommert;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -28,9 +29,9 @@ public class AuthServlet extends HttpServlet {
         }
         if (url.equals("/login")) {
             resp.setContentType("text/html");
-            renderPageLogin(resp);
+            renderPageLogin(req, resp);
         }else if (url.equals("/register")) {
-            renderPageRegister(resp);
+            renderPageRegister(req, resp);
         }
         // Viet response
 
@@ -39,34 +40,51 @@ public class AuthServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         // xu ly request url: /auth/login - method: POST
-        String username = req.getParameter("username");
+        String url = req.getPathInfo();
+        if (url == null) {
+            url = "";
+        }
+        if (url.equals("/login")) {
+            handlerSubmitLogin(req, resp);
+        } else if (url.equals("/register")) {
+
+        }
+
+    }
+
+    private static void handlerSubmitLogin(HttpServletRequest req, HttpServletResponse response) {
+        String email = req.getParameter("email");
         String password = req.getParameter("password");
-        System.out.printf("Username: %s, Password: %s\n", username, password);
+        try {
+            if (email.equals("admin@gmail.com") && password.equals("123456")) {
+                response.sendRedirect("/home");
+            }else {
+                response.sendRedirect("/auth/login?error=true");
+            }
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
+
     }
 
-    private static void renderPageRegister(HttpServletResponse resp) throws IOException {
-        resp.setContentType("text/html");
-        PrintWriter printWriter = resp.getWriter();
-        printWriter.write("Register page");
-        printWriter.write("<form action=\"/auth/register\" method=\"post\">");
-        printWriter.write("<input type=\"text\" name=\"username\" placeholder=\"Username\">");
-        printWriter.write("<input type=\"password\" name=\"password\" placeholder=\"Password\">");
-        printWriter.write("<button type=\"submit\">Register</button>");
-        printWriter.write("<a href=\"/auth/login\">Login</a>");
-        printWriter.write("</form>");
-        printWriter.close();
+
+    private static void renderPageRegister(HttpServletRequest req,HttpServletResponse resp) {
+        // req -> can dua xuong jsp -> jsp se xu ly va tra ve response
+        try {
+            RequestDispatcher rd = req.getRequestDispatcher("/WEB-INF/views/register.jsp");
+            rd.forward(req, resp);
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
-    private static void renderPageLogin(HttpServletResponse resp) throws IOException {
-        PrintWriter printWriter = resp.getWriter();
-        printWriter.write("Login page");
-        printWriter.write("<form action=\"/auth/login\" method=\"post\">");
-        printWriter.write("<input type=\"text\" name=\"username\" placeholder=\"Username\">");
-        printWriter.write("<input type=\"password\" name=\"password\" placeholder=\"Password\">");
-        printWriter.write("<button type=\"submit\">Login</button>");
-        printWriter.write("<a href=\"/auth/register\">Register</a>");
-        printWriter.write("</form>");
-        printWriter.close();
+    private static void renderPageLogin(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        try {
+            RequestDispatcher rd = req.getRequestDispatcher("/WEB-INF/views/login.jsp");
+            rd.forward(req, resp);
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
 
