@@ -57,7 +57,7 @@ public class AuthServlet extends HttpServlet {
         String password = req.getParameter("password");
         try {
             if (email.equals("admin@gmail.com") && password.equals("123456")) {
-                response.sendRedirect("/home");
+                response.sendRedirect("/admin/home");
             }else {
                 response.sendRedirect("/auth/login?error=true");
             }

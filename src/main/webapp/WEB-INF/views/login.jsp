@@ -1,7 +1,5 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%
-    String err = request.getParameter("error");
-%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,18 +15,17 @@
     </style>
 </head>
 <body>
-
 <div class="container d-flex justify-content-center align-items-center min-vh-100">
     <div class="card shadow-lg" style="width: 100%; max-width: 400px; border-radius: 15px;">
         <div class="card-body p-5">
             <h2 class="text-center mb-4 fw-bold text-primary">ĐĂNG NHẬP</h2>
 
             <form method="post" action="/auth/login">
-                <%if (err != null) {%>
+                <c:if test="${param.error != null}">
                     <div class="alert alert-danger alert-dismissible fade show" role="alert">
                         Account not exist!
                     </div>
-                <% } %>
+                </c:if>
                 <div class="mb-3">
                     <label for="email" class="form-label text-secondary">Địa chỉ Email</label>
                     <input name="email" type="email" class="form-control form-control-lg" id="email" placeholder="name@example.com" required>
